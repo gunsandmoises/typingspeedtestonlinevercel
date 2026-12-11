@@ -96,7 +96,7 @@ body {
 }
 
 /* Header */
-.topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 16px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 10px 16px; margin-bottom: 16px; width: 100%; }
 .wordmark { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 1.05rem/1 var(--font-display); letter-spacing: -0.01em; }
 .wordmark svg { color: var(--accent); flex: none; }
 h1 {
@@ -298,8 +298,11 @@ h1 .dot { color: var(--accent); }
 .empty-msg { margin: 18px 0 0; font: 400 1.05rem/1.5 var(--font-text); color: var(--muted); }
 
 /* Navigation */
-.top-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
-.nav { display: flex; gap: 4px; }
+.top-left { display: flex; flex-direction: row; align-items: center; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; gap: 8px 20px; }
+.top-left .wordmark { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-left .dd { flex: 0 0 auto; }
+.nav { margin-left: auto; justify-content: flex-end; flex: 0 0 auto; }
+.nav { display: flex; gap: 8px; }
 .nav a { padding: 6px 12px; border-radius: 8px; font: 500 0.92rem/1.2 var(--font-display); color: var(--muted); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); background: var(--chip); }
 .nav a:focus-visible, .lexline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -378,7 +381,12 @@ h1 .dot { color: var(--accent); }
 @media (max-width: 480px) { .bar-row { grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 8px; } }
 
 /* Credits */
-.credits { display: grid; gap: 8px; font: 400 0.78rem/1.55 var(--font-mono); color: var(--muted); }
+.credits { display: grid; gap: 8px; width: 100%; max-width: 100%; margin: 0; font: 400 0.78rem/1.55 var(--font-mono); color: var(--muted); }
+.credits p { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+.credits pre { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
+.page { width: min(23cm, 100%); }
+.page > * { min-width: 0; }
+.credits { align-self: stretch; }
 .credits p { margin: 0; }
 .credits summary { cursor: pointer; width: fit-content; }
 .credits summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -407,7 +415,7 @@ a.wordmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px
 /* theme dropdown, account buttons, dialog */
 .theme-select { appearance: none; -webkit-appearance: none; font: 500 0.85rem/1.2 var(--font-display); color: var(--ink); background: var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1px solid var(--line); border-radius: 10px; padding: 7px 30px 7px 12px; cursor: pointer; }
 .theme-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.nav { align-items: center; flex-wrap: wrap; }
+.nav { align-items: center; flex-wrap: nowrap; }
 .nav-btn { font: 500 0.92rem/1.2 var(--font-display); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .nav-btn:hover { background: var(--chip); }
 .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -1042,7 +1050,7 @@ try { var t = localStorage.getItem('worldly.theme'); if (t === 'light' || t === 
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
           typingspeedtestonline.vercel.app
         </a>
-<span id="theme-slot-header"><div class="dd sm" id="dd-theme" data-value="night" data-name="Theme"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Night</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Theme"><li class="dd-opt" role="option" data-v="light">Light</li><li class="dd-opt" role="option" data-v="dark">Dark</li><li class="dd-opt" role="option" data-v="night">Night</li></ul></div></span>
+<div id="theme-slot-header"><div class="dd sm" id="dd-theme" data-value="night" data-name="Theme"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Night</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Theme"><li class="dd-opt" role="option" data-v="light">Light</li><li class="dd-opt" role="option" data-v="dark">Dark</li><li class="dd-opt" role="option" data-v="night">Night</li></ul></div></div></div>
         <div class="dd sm" id="dd-play" data-value="typing-speed-test" data-name="Play" data-fixed="1"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Play</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Play"><li class="dd-opt" role="option" data-v="typing-speed-practice">Typing Speed Practice</li><li class="dd-opt" role="option" data-v="typing-speed-test">Typing Speed Test</li></ul></div></div>
       </div>
       <nav class="nav" aria-label="Pages"><a href="#profile" data-go="profile" id="nav-profile">Profile</a><span class="who" id="who" hidden><span class="user-menu"><button type="button" class="user-btn" aria-haspopup="true" aria-expanded="false"><span id="who-name"></span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="user-pop" role="menu"><a href="#profile" data-go="profile" role="menuitem">Profile</a><a href="#preferences" data-go="preferences" role="menuitem">Preferences</a><button type="button" id="signout" role="menuitem">Sign out</button></span></span></span><a class="nav-btn" href="#signin" data-go="signin" id="btn-signin">Sign in</a><a class="nav-btn primary" href="#signup" data-go="signup" id="btn-signup">Sign up</a></nav>
@@ -1427,7 +1435,7 @@ try { var t = localStorage.getItem('worldly.theme'); if (t === 'light' || t === 
         <span class="label">Theme</span>
         <p class="note">Light, Dark, or Night. Night is the default.</p>
       </div>
-      <span id="theme-slot-prefs"></span></div>
+      <div id="theme-slot-prefs"></div>
     </div>
   </section>
 
