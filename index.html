@@ -467,6 +467,22 @@ a.wordmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px
 .soc i { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--chip); border: 1px solid var(--line); font: 800 0.8rem/1 var(--font-display); font-style: normal; }
 .acct-switch { margin: 14px 0 0 !important; text-align: center; color: var(--muted); font-size: 0.9rem; }
 .who { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 500 0.9rem/1 var(--font-display); }
+.user-menu { position: relative; display: inline-block; }
+.user-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 0.92rem/1.2 var(--font-display); cursor: pointer; }
+.user-btn:hover { background: var(--chip); }
+.user-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.user-btn svg { color: var(--muted); flex: none; transition: transform 0.06s; }
+.user-pop { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 11rem; padding: 6px; display: none; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; box-shadow: 0 12px 28px var(--shadow); }
+.user-menu:hover .user-pop, .user-menu:focus-within .user-pop { display: grid; gap: 2px; }
+.user-menu:hover .user-btn svg, .user-menu:focus-within .user-btn svg { transform: rotate(180deg); }
+.user-pop a, .user-pop button { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 500 0.92rem/1.2 var(--font-display); text-decoration: none; cursor: pointer; }
+.user-pop a:hover, .user-pop button:hover { background: var(--chip); }
+.user-pop a:focus-visible, .user-pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pref { display: grid; gap: 8px; min-width: 0; }
+.pref h2 { margin: 0; font: 700 1.6rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.pref-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 0; border-block: 1px solid var(--line); }
+.pref-row .label { display: block; }
+
 .dd.sm .dd-btn { padding: 6px 10px 6px 12px; gap: 8px; font: 500 0.85rem/1.2 var(--font-display); background: var(--chip); border-radius: 10px; }
 .dd.sm .dd-btn svg { width: 11px; height: 11px; }
 .dd.sm .dd-opt { padding: 7px 10px; font: 500 0.9rem/1.2 var(--font-display); }
@@ -1012,10 +1028,9 @@ try { var t = localStorage.getItem('worldly.theme'); if (t === 'light' || t === 
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
           typingspeedtestonline.vercel.app
         </a>
-<div class="dd sm" id="dd-theme" data-value="night" data-name="Theme"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Night</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Theme"><li class="dd-opt" role="option" data-v="light">Light</li><li class="dd-opt" role="option" data-v="dark">Dark</li><li class="dd-opt" role="option" data-v="night">Night</li></ul></div></div>
-        <div class="dd sm" id="dd-play" data-value="typing-speed-test" data-name="Play" data-fixed="1"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Play</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Play"><li class="dd-opt" role="option" data-v="typing-speed-practice">Typing Speed Practice</li><li class="dd-opt" role="option" data-v="typing-speed-test">Typing Speed Test</li></ul></div></div>
+<div class="dd sm" id="dd-play" data-value="typing-speed-test" data-name="Play" data-fixed="1"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Play</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Play"><li class="dd-opt" role="option" data-v="typing-speed-practice">Typing Speed Practice</li><li class="dd-opt" role="option" data-v="typing-speed-test">Typing Speed Test</li></ul></div></div>
       </div>
-      <nav class="nav" aria-label="Pages"><a href="#profile" data-go="profile">Profile</a><span class="who" id="who" hidden><span id="who-name"></span><button type="button" class="nav-btn" id="signout">Sign out</button></span><a class="nav-btn" href="#signin" data-go="signin" id="btn-signin">Sign in</a><a class="nav-btn primary" href="#signup" data-go="signup" id="btn-signup">Sign up</a></nav>
+      <nav class="nav" aria-label="Pages"><a href="#profile" data-go="profile" id="nav-profile">Profile</a><span class="who" id="who" hidden><span class="user-menu"><button type="button" class="user-btn" aria-haspopup="true" aria-expanded="false"><span id="who-name"></span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="user-pop" role="menu"><a href="#profile" data-go="profile" role="menuitem">Profile</a><a href="#preferences" data-go="preferences" role="menuitem">Preferences</a><button type="button" id="signout" role="menuitem">Sign out</button></span></span></span><a class="nav-btn" href="#signin" data-go="signin" id="btn-signin">Sign in</a><a class="nav-btn primary" href="#signup" data-go="signup" id="btn-signup">Sign up</a></nav>
     </div>
     <h1 class="sr-only">Typing Speed Test</h1>
   </header>
@@ -1371,6 +1386,18 @@ try { var t = localStorage.getItem('worldly.theme'); if (t === 'light' || t === 
     <div id="p-gdeds">
     </div>
 
+  </section>
+
+  <section class="pref" id="view-preferences" aria-label="Preferences" hidden>
+    <h2>Preferences</h2>
+    <p class="note">These settings are saved in this browser.</p>
+    <div class="pref-row">
+      <div>
+        <span class="label">Theme</span>
+        <p class="note">Light, Dark, or Night. Night is the default.</p>
+      </div>
+      <div class="dd sm" id="dd-theme" data-value="night" data-name="Theme"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Night</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-pop"><ul class="dd-list" role="listbox" aria-label="Theme"><li class="dd-opt" role="option" data-v="light">Light</li><li class="dd-opt" role="option" data-v="dark">Dark</li><li class="dd-opt" role="option" data-v="night">Night</li></ul></div></div>
+    </div>
   </section>
 
   <footer class="credits">
@@ -2573,7 +2600,7 @@ function refreshLex() {
 }
 
 /* views: Practice and Profile share one page, switched with #practice and #profile */
-const VIEWS = ['typing-speed-test', 'profile', 'signin', 'signup'];
+const VIEWS = ['typing-speed-test', 'profile', 'preferences', 'signin', 'signup'];
 const GAMES = ['typing-speed-test'];
 let lastGame = 'typing-speed-test';
 const readHash = () => { const h = (location.hash || '').replace(/^#/, ''); return VIEWS.includes(h) ? h : 'typing-speed-test'; };
@@ -2582,6 +2609,8 @@ function showView(v) {
   const authV = view === 'signin' || view === 'signup';
   document.querySelectorAll('[data-view="practice"]').forEach((n) => { n.hidden = view !== 'practice'; });
   $('#view-profile').hidden = view !== 'profile';
+  $('#view-preferences').hidden = view !== 'preferences';
+  try { if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.user-menu')) document.activeElement.blur(); } catch (e) {}
   $('#view-auth').hidden = !authV;
   $('#view-tt').hidden = view !== 'typing-speed-test';
   document.querySelectorAll('.nav a').forEach((a) => {
@@ -3596,6 +3625,7 @@ const auth = (() => {
   function showUser(user) {
     const name = user && ((user.user_metadata && user.user_metadata.username) || (user.email || '').split('@')[0]);
     $('#who').hidden = !user;
+    $('#nav-profile').hidden = !!user;
     $('#btn-signin').hidden = $('#btn-signup').hidden = !!user;
     if (user && (view === 'signin' || view === 'signup')) setView('geography-names');
     $('#who-name').textContent = name ? '@' + name : '';
